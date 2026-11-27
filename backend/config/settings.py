@@ -45,6 +45,7 @@ if IS_VERCEL and not MONGODB_URI:
 INSTALLED_APPS = ["django.contrib.staticfiles", "backend.orders"]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -65,3 +66,5 @@ FRONTEND_BUILD = BASE_DIR.parent / "frontend" / "build"
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR.parent / "staticfiles"
 STATICFILES_DIRS = [FRONTEND_BUILD] if FRONTEND_BUILD.is_dir() else []
+
+WHITENOISE_USE_FINDERS = True

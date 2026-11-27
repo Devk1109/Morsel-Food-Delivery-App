@@ -66,7 +66,7 @@ Use a sample address. The app validates it without persisting the address. It si
 
 Import this repository using the Django framework preset. Set `DJANGO_SECRET_KEY` to a strong random value, `DATABASE_URL` to a persistent PostgreSQL connection URL, and `MONGODB_URI` to a MongoDB connection URI. `MONGODB_DATABASE` defaults to `morsel`. Keep credentials in environment variables. For a custom domain, add its hostname to `DJANGO_ALLOWED_HOSTS` and its HTTPS origin to `DJANGO_CSRF_TRUSTED_ORIGINS`.
 
-Run `python backend/manage.py migrate` and `python backend/manage.py seed_catalog` once against the hosted databases before accepting demo orders. Seed inserts preserve existing menu edits. The Vercel Django build configuration compiles React and serves its static assets under `/static/`.
+Run `python backend/manage.py migrate` and `python backend/manage.py seed_catalog` once against the hosted databases before accepting demo orders. Seed inserts preserve existing menu edits. The Vercel build compiles React. Django serves the compiled assets under `/static/` through WhiteNoise.
 
 ## Verify
 

@@ -3,7 +3,7 @@
   "framework": "django",
   "functions": {
     "backend/config/wsgi.py": {
-      "includeFiles": "{frontend/build/index.html,backend/orders/catalog.json}"
+      "includeFiles": "{frontend/build/**,backend/orders/catalog.json}"
     }
   }
 }
