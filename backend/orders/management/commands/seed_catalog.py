@@ -2,7 +2,7 @@ from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from pymongo import UpdateOne
 
-from orders.catalog import SEED, collection
+from backend.orders.catalog import SEED, collection
 
 
 class Command(BaseCommand):

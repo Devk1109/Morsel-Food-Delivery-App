@@ -1,5 +1,5 @@
 [tool.vercel]
-entrypoint = "config.wsgi:application"
+entrypoint = "backend.config.wsgi:application"
 
 [tool.vercel.scripts]
-build = "npm ci --include=dev && npm run build"
+build = "npm --prefix frontend ci --include=dev && npm --prefix frontend run build"

@@ -36,7 +36,7 @@ class CheckoutTests(TestCase):
         first = self.checkout()
         self.assertEqual(first.status_code, 201)
         self.assertEqual(first.json()["total"], 787)
-        with patch("orders.catalog.get_restaurant", side_effect=ConnectionFailure):
+        with patch("backend.orders.catalog.get_restaurant", side_effect=ConnectionFailure):
             retry = self.checkout()
         self.assertEqual(retry.status_code, 200)
         self.assertEqual(retry.json(), first.json())
@@ -62,7 +62,7 @@ class CheckoutTests(TestCase):
     def test_csrf_and_catalog_outage_leave_no_order(self):
         denied = self.client.post("/api/orders/", data=self.payload, content_type="application/json")
         self.assertEqual(denied.status_code, 403)
-        with patch("orders.catalog.get_restaurant", side_effect=ConnectionFailure):
+        with patch("backend.orders.catalog.get_restaurant", side_effect=ConnectionFailure):
             self.assertEqual(self.checkout().status_code, 503)
         self.assertFalse(Order.objects.exists())
 

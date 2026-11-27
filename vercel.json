@@ -2,8 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "django",
   "functions": {
-    "config/wsgi.py": {
-      "includeFiles": "{frontend/build/index.html,orders/catalog.json}"
+    "backend/config/wsgi.py": {
+      "includeFiles": "{frontend/build/index.html,backend/orders/catalog.json}"
     }
   }
 }

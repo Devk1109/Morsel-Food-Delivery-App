@@ -42,26 +42,26 @@ MONGODB_DATABASE = os.environ.get("MONGODB_DATABASE", "morsel")
 if IS_VERCEL and not MONGODB_URI:
     raise ImproperlyConfigured("Set MONGODB_URI for the restaurant catalog on Vercel.")
 
-INSTALLED_APPS = ["django.contrib.staticfiles", "orders"]
+INSTALLED_APPS = ["django.contrib.staticfiles", "backend.orders"]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
 ]
-ROOT_URLCONF = "config.urls"
-WSGI_APPLICATION = "config.wsgi.application"
+ROOT_URLCONF = "backend.config.urls"
+WSGI_APPLICATION = "backend.config.wsgi.application"
 SESSION_ENGINE = "django.contrib.sessions.backends.signed_cookies"
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_HTTPONLY = True
-CSRF_FAILURE_VIEW = "orders.views.csrf_failure"
+CSRF_FAILURE_VIEW = "backend.orders.views.csrf_failure"
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https") if IS_VERCEL else None
 DATA_UPLOAD_MAX_MEMORY_SIZE = 16 * 1024
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 USE_TZ = True
 
-FRONTEND_BUILD = BASE_DIR / "frontend" / "build"
+FRONTEND_BUILD = BASE_DIR.parent / "frontend" / "build"
 STATIC_URL = "/static/"
-STATIC_ROOT = BASE_DIR / "staticfiles"
+STATIC_ROOT = BASE_DIR.parent / "staticfiles"
 STATICFILES_DIRS = [FRONTEND_BUILD] if FRONTEND_BUILD.is_dir() else []

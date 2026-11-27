@@ -2,7 +2,6 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig(({ command }) => ({
-  root: 'frontend',
   base: command === 'build' ? '/static/' : '/',
   plugins: [react()],
   server: {
