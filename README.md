@@ -37,7 +37,7 @@ Use Python 3.12, Node.js 20.19+ or 22.12+, and Docker Compose.
 docker compose up -d --wait
 python -m venv .venv
 source .venv/bin/activate
-pip install -r backend/requirements.txt
+pip install .
 npm --prefix frontend ci
 
 export DATABASE_URL=postgresql://morsel:morsel-local@127.0.0.1:5432/morsel

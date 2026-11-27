@@ -1,3 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "morsel-food-delivery"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "Django>=5.2,<5.3",
+    "dj-database-url>=3,<4",
+    "psycopg[binary]>=3.2,<4",
+    "pymongo>=4.11,<5",
+]
+
+[tool.setuptools.packages.find]
+include = ["backend", "backend.*"]
+
+[tool.setuptools.package-data]
+"backend.orders" = ["catalog.json"]
+
 [tool.vercel]
 entrypoint = "backend.config.wsgi:application"
 
