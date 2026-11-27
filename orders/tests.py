@@ -1,8 +1,10 @@
 import json
+from datetime import timedelta
 from unittest.mock import patch
 from uuid import uuid4
 
 from django.test import Client, TestCase, override_settings
+from django.utils import timezone
 from pymongo.errors import ConnectionFailure
 
 from .models import Order
@@ -62,4 +64,34 @@ class CheckoutTests(TestCase):
         self.assertEqual(denied.status_code, 403)
         with patch("orders.catalog.get_restaurant", side_effect=ConnectionFailure):
             self.assertEqual(self.checkout().status_code, 503)
+        self.assertFalse(Order.objects.exists())
+
+    def test_scheduled_pickup_uses_payment_strategy_and_omits_delivery_fee(self):
+        scheduled_at = timezone.now() + timedelta(hours=2)
+        self.payload.update(
+            fulfillment="pickup",
+            address="",
+            area=1,
+            timing="scheduled",
+            scheduledAt=scheduled_at.isoformat(),
+            paymentMethod="card",
+        )
+        response = self.checkout()
+        self.assertEqual(response.status_code, 201)
+        data = response.json()
+        self.assertEqual(data["fulfillment"], "pickup")
+        self.assertEqual(data["scheduledAt"], scheduled_at.isoformat())
+        self.assertEqual(data["fee"], 0)
+        self.assertEqual(data["total"], 738)
+        self.assertEqual(data["payment"]["method"], "card")
+        self.assertEqual(data["payment"]["status"], "simulated")
+        self.assertIn("scheduled", data["confirmation"])
+        self.assertTrue(data["pickupLocation"])
+        self.assertEqual(self.checkout().json(), data)
+
+    def test_invalid_schedule_and_payment_leave_no_order(self):
+        self.payload.update(timing="scheduled", scheduledAt=timezone.now().isoformat())
+        self.assertEqual(self.checkout().status_code, 400)
+        self.payload.update(timing="now", scheduledAt=None, paymentMethod="unsupported")
+        self.assertEqual(self.checkout().status_code, 400)
         self.assertFalse(Order.objects.exists())

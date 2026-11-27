@@ -9,6 +9,20 @@ Morsel is a demo food delivery app for browsing sample Bengaluru restaurants, ch
 - **MongoDB** stores one document per restaurant, including embedded menu items with stable IDs. The catalog can add optional item fields such as availability or dietary details.
 - **PostgreSQL** stores orders. Django calculates prices from the catalog, then persists a snapshot of the items, unit prices, and delivery fee in a SQL transaction. A unique constraint prevents duplicate order creation when the same request ID is retried. Checkout reads MongoDB and writes PostgreSQL, so it requires no transaction spanning the two stores.
 
+## LLD mapping
+
+| Reference | Morsel |
+| --- | --- |
+| Orchestrator and Order Manager | Django order service coordinates checkout and persists through the ORM |
+| Restaurant Manager and composed MenuItem | MongoDB repository with embedded menu items and stable IDs |
+| User and Cart | Signed guest session and a single-restaurant cart in React |
+| Now and Scheduled Order Factory | Checkout policies construct the scheduling fields and validate the requested time |
+| Delivery and Pickup Order | A shared order model stores fulfillment type, scheduling, fees, and pickup details |
+| Payment Strategy | UPI, card, and net-banking simulation strategies record a receipt |
+| Notification Service | In-app confirmation after the SQL commit, also accessible from order history |
+
+Scheduled requests record the intended time. Demo orders have no background dispatch, external notification, or payment provider.
+
 ## Run locally
 
 Use Python 3.12, Node.js 20.19+ or 22.12+, and Docker Compose.

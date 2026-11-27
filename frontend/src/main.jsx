@@ -74,7 +74,7 @@ function Summary({ subtotal, fee }) {
   return (
     <div className="summary">
       <div><span>Subtotal</span><span>{price(subtotal)}</span></div>
-      <div><span>Delivery</span><span>{price(fee)}</span></div>
+      <div><span>Delivery</span><span>{fee ? price(fee) : "Free"}</span></div>
       <div><span>Total</span><span>{price(subtotal + fee)}</span></div>
     </div>
   );
@@ -99,14 +99,21 @@ function OrderHistory() {
     <div className="order-line" key={order.id}>
       <div><strong>{order.restaurant}</strong>
         <p>{order.items.map(item => `${item.quantity} × ${item.name}`).join(', ')}</p>
-        <p>{time.format(new Date(order.createdAt))} · {order.area}</p>
+        <p>{order.fulfillment === 'pickup' ? 'Pickup' : 'Delivery'} · {order.pickupLocation || order.area}</p>
+        <p>{order.scheduledAt ? `Scheduled for ${time.format(new Date(order.scheduledAt))}` : time.format(new Date(order.createdAt))}</p>
+        {order.payment.label && <p>{order.payment.label} · Simulated payment</p>}
       </div>
       <div><strong>{price(order.total)}</strong><p>Demo order</p></div>
     </div>
   ));
 }
 
-function Checkout({ bag, area, areaName, totals, csrfToken, busy, setBusy, onOrder }) {
+function Checkout({ bag, area, areaName, totals, restaurant, csrfToken, busy, setBusy, onOrder }) {
+  const canDeliver = restaurant.areas.includes(area);
+  const [fulfillment, setFulfillment] = useState(canDeliver ? 'delivery' : 'pickup');
+  const [timing, setTiming] = useState('now');
+  const [scheduledAt, setScheduledAt] = useState('');
+  const [paymentMethod, setPaymentMethod] = useState('upi');
   const [address, setAddress] = useState('');
   const [failure, setFailure] = useState('');
   const requestId = useRef(null);
@@ -114,11 +121,21 @@ function Checkout({ bag, area, areaName, totals, csrfToken, busy, setBusy, onOrd
   async function submit(event) {
     event.preventDefault();
     if (submitting.current) return;
-    if (!address.trim()) {
+    if (fulfillment === 'delivery' && !address.trim()) {
       setFailure('Enter a sample delivery address.');
       return;
     }
-    requestId.current ??= crypto.randomUUID();
+    const requestedTime = timing === 'scheduled' ? new Date(scheduledAt) : null;
+    if (requestedTime && Number.isNaN(requestedTime.getTime())) {
+      setFailure('Choose a scheduled date and time.');
+      return;
+    }
+    const orderDetails = {
+      restaurantId: bag.id, area, items: bag.items, fulfillment, timing, paymentMethod,
+      scheduledAt: requestedTime?.toISOString() ?? null,
+    };
+    const key = JSON.stringify(orderDetails);
+    if (requestId.current?.key !== key) requestId.current = { key, id: crypto.randomUUID() };
     submitting.current = true;
     setBusy(true);
     setFailure('');
@@ -127,7 +144,7 @@ function Checkout({ bag, area, areaName, totals, csrfToken, busy, setBusy, onOrd
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrfToken },
         body: JSON.stringify({
-          requestId: requestId.current, restaurantId: bag.id, area, items: bag.items, address,
+          ...orderDetails, requestId: requestId.current.id, address,
         }),
       });
       onOrder(order);
@@ -142,11 +159,35 @@ function Checkout({ bag, area, areaName, totals, csrfToken, busy, setBusy, onOrd
     <>
       <p className="muted">Demo order · {areaName}, Bengaluru</p>
       <form className="checkout" onSubmit={submit}>
-        <label>Delivery address
-          <input required maxLength={180} placeholder="e.g. Flat 4B, 12 Park Road" value={address} onChange={event => setAddress(event.target.value)} />
-        </label>
-        <p className="muted">Use a sample address. This simulates payment and dispatch.</p>
-        <Summary {...totals} />
+        <fieldset className="checkout-fields" disabled={busy}>
+          <label>Fulfillment
+            <select value={fulfillment} onChange={event => setFulfillment(event.target.value)}>
+              <option value="delivery" disabled={!canDeliver}>Delivery{!canDeliver ? ' unavailable' : ''}</option>
+              <option value="pickup">Pickup</option>
+            </select>
+          </label>
+          {fulfillment === 'delivery' ? <label>Delivery address
+            <input required maxLength={180} placeholder="e.g. Flat 4B, 12 Park Road" value={address} onChange={event => setAddress(event.target.value)} />
+          </label> : <p className="muted">Pickup at {restaurant.pickupAddress || restaurant.name}</p>}
+          <label>When
+            <select value={timing} onChange={event => setTiming(event.target.value)}>
+              <option value="now">As soon as possible</option>
+              <option value="scheduled">Schedule for later</option>
+            </select>
+          </label>
+          {timing === 'scheduled' && <label>Scheduled time (your local time)
+            <input type="datetime-local" required value={scheduledAt} onChange={event => setScheduledAt(event.target.value)} />
+          </label>}
+          <label>Demo payment
+            <select value={paymentMethod} onChange={event => setPaymentMethod(event.target.value)}>
+              <option value="upi">UPI</option>
+              <option value="card">Credit card</option>
+              <option value="net_banking">Net banking</option>
+            </select>
+          </label>
+        </fieldset>
+        <p className="muted">Use a sample address. Payment and fulfillment are simulated.</p>
+        <Summary subtotal={totals.subtotal} fee={fulfillment === 'delivery' ? totals.fee : 0} />
         {failure && <p role="alert">{failure}</p>}
         <button className="primary" type="submit" disabled={busy}>{busy ? 'Placing order…' : 'Place demo order'}</button>
       </form>
@@ -260,20 +301,21 @@ function App() {
     </> : <p className="muted">Your bag is empty.</p>;
   }
   if (view?.type === 'checkout') {
-    const available = bagItems.length && bagRestaurant.areas.includes(area);
-    title = available ? 'Checkout' : 'Delivery area unavailable';
-    body = available ? <Checkout bag={bag} area={area} areaName={areas[area]} totals={totals} busy={busy} setBusy={setBusy} csrfToken={catalog.csrfToken} onOrder={order => {
+    const available = bagItems.length > 0;
+    title = available ? 'Checkout' : 'Your bag';
+    body = available ? <Checkout restaurant={bagRestaurant} bag={bag} area={area} areaName={areas[area]} totals={totals} busy={busy} setBusy={setBusy} csrfToken={catalog.csrfToken} onOrder={order => {
       setCart(previous => ({ ...previous, bag: null }));
       setView({ type: 'confirmation', order });
     }} /> : <>
-      <p className="muted">Choose a delivery area served by {bagRestaurant?.name ?? 'the restaurant'}.</p>
-      <button className="primary full" onClick={() => setView({ type: 'area' })}>Change delivery area</button>
-      <button className="secondary full" onClick={() => setView({ type: 'bag' })}>Back to bag</button>
+      <p className="muted">Your bag is empty.</p>
     </>;
   }
   if (view?.type === 'confirmation') {
     title = 'Demo order placed';
-    body = <><p className="muted">Order #{view.order.id} from {view.order.restaurant} · {price(view.order.total)}</p>
+    body = <><p className="muted" role="status">{view.order.confirmation}</p>
+      <p className="muted">{view.order.restaurant} · {price(view.order.total)}</p>
+      {view.order.scheduledAt && <p className="muted">{time.format(new Date(view.order.scheduledAt))} IST</p>}
+      {view.order.pickupLocation && <p className="muted">{view.order.pickupLocation}</p>}
       <button className="primary full" onClick={() => setView({ type: 'orders' })}>View orders</button></>;
   }
   if (view?.type === 'orders') {

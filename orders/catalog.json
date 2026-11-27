@@ -70,7 +70,8 @@
           "description": "Skin-on fries with smoked paprika",
           "price": 119
         }
-      ]
+      ],
+      "pickupAddress": "12 Example Road, Indiranagar"
     },
     {
       "id": "saffron",
@@ -106,7 +107,8 @@
           "description": "Hyderabadi bread pudding with cardamom",
           "price": 129
         }
-      ]
+      ],
+      "pickupAddress": "21 Example Road, Koramangala"
     },
     {
       "id": "ferment",
@@ -142,7 +144,8 @@
           "description": "Sourdough knots with garlic butter",
           "price": 149
         }
-      ]
+      ],
+      "pickupAddress": "44 Example Road, Indiranagar"
     },
     {
       "id": "dosa",
@@ -180,7 +183,8 @@
           "description": "Classic South Indian coffee with milk",
           "price": 69
         }
-      ]
+      ],
+      "pickupAddress": "16 Example Road, HSR Layout"
     },
     {
       "id": "greens",
@@ -218,7 +222,8 @@
           "description": "Chilled mango and cultured yoghurt",
           "price": 109
         }
-      ]
+      ],
+      "pickupAddress": "33 Example Road, HSR Layout"
     },
     {
       "id": "scoop",
@@ -256,7 +261,8 @@
           "description": "Strawberry swirl and crunchy biscuit, 125 ml",
           "price": 169
         }
-      ]
+      ],
+      "pickupAddress": "62 Example Road, Whitefield"
     }
   ]
 }

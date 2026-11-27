@@ -10,7 +10,8 @@ from pymongo.errors import PyMongoError
 
 from . import catalog
 from .models import Order
-from .services import OrderRejected, place_order
+from .policies import OrderRejected, confirmation
+from .services import place_order
 
 
 def error(message, status=400):
@@ -51,6 +52,11 @@ def serialize(order):
         "subtotal": order.subtotal,
         "fee": order.fee,
         "total": order.total,
+        "fulfillment": order.fulfillment,
+        "scheduledAt": order.scheduled_at.isoformat() if order.scheduled_at else None,
+        "pickupLocation": order.pickup_location,
+        "payment": order.payment,
+        "confirmation": confirmation(order.pk, order.fulfillment, order.scheduled_at),
         "createdAt": order.created_at.isoformat(),
     }
 
