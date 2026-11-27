@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.sqlite3
+node_modules/
+frontend/build/
+staticfiles/
+.env
+.vercel/
+.env.*

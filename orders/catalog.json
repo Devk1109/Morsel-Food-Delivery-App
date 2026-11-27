@@ -1,0 +1,262 @@
+{
+  "areas": [
+    "Indiranagar",
+    "Koramangala",
+    "HSR Layout",
+    "Whitefield"
+  ],
+  "cuisines": [
+    [
+      "All",
+      ""
+    ],
+    [
+      "Burgers",
+      "burger"
+    ],
+    [
+      "Pizza",
+      "pizza"
+    ],
+    [
+      "Biryani",
+      "biryani"
+    ],
+    [
+      "South Indian",
+      "dosa"
+    ],
+    [
+      "Bowls",
+      "bowls"
+    ],
+    [
+      "Desserts",
+      "dessert"
+    ]
+  ],
+  "restaurants": [
+    {
+      "id": "griddle",
+      "name": "The Griddle Club",
+      "image": "burger",
+      "cuisine": "Burgers",
+      "tags": "Burgers \u00b7 American",
+      "rating": 4.7,
+      "time": 25,
+      "price": 350,
+      "fee": 39,
+      "areas": [
+        0,
+        1,
+        2
+      ],
+      "menu": [
+        {
+          "id": "0",
+          "name": "Classic Smash Burger",
+          "description": "Double seared patty, cheddar and house sauce",
+          "price": 259
+        },
+        {
+          "id": "1",
+          "name": "Crispy Chicken Burger",
+          "description": "Buttermilk fried chicken, slaw and pickles",
+          "price": 279
+        },
+        {
+          "id": "2",
+          "name": "House Fries",
+          "description": "Skin-on fries with smoked paprika",
+          "price": 119
+        }
+      ]
+    },
+    {
+      "id": "saffron",
+      "name": "Saffron & Steam",
+      "image": "biryani",
+      "cuisine": "Biryani",
+      "tags": "Biryani \u00b7 Hyderabadi",
+      "rating": 4.6,
+      "time": 34,
+      "price": 400,
+      "fee": 39,
+      "areas": [
+        0,
+        1,
+        3
+      ],
+      "menu": [
+        {
+          "id": "0",
+          "name": "Chicken Dum Biryani",
+          "description": "Slow-cooked basmati and spiced chicken with raita",
+          "price": 329
+        },
+        {
+          "id": "1",
+          "name": "Paneer Biryani",
+          "description": "Fragrant rice layered with marinated paneer",
+          "price": 289
+        },
+        {
+          "id": "2",
+          "name": "Double Ka Meetha",
+          "description": "Hyderabadi bread pudding with cardamom",
+          "price": 129
+        }
+      ]
+    },
+    {
+      "id": "ferment",
+      "name": "Wild Ferment",
+      "image": "pizza",
+      "cuisine": "Pizza",
+      "tags": "Pizza \u00b7 Italian",
+      "rating": 4.8,
+      "time": 32,
+      "price": 550,
+      "fee": 49,
+      "areas": [
+        0,
+        2,
+        3
+      ],
+      "menu": [
+        {
+          "id": "0",
+          "name": "Margherita Pizza",
+          "description": "San Marzano tomato, fresh mozzarella and basil",
+          "price": 369
+        },
+        {
+          "id": "1",
+          "name": "Pepperoni Pizza",
+          "description": "Pepperoni, mozzarella and slow-cooked tomato sauce",
+          "price": 479
+        },
+        {
+          "id": "2",
+          "name": "Garlic Knots",
+          "description": "Sourdough knots with garlic butter",
+          "price": 149
+        }
+      ]
+    },
+    {
+      "id": "dosa",
+      "name": "Dosa & Co.",
+      "image": "dosa",
+      "cuisine": "South Indian",
+      "tags": "South Indian \u00b7 Pure veg",
+      "rating": 4.5,
+      "time": 21,
+      "price": 220,
+      "fee": 29,
+      "veg": true,
+      "areas": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "menu": [
+        {
+          "id": "0",
+          "name": "Benne Masala Dosa",
+          "description": "Crisp butter dosa with potato and coconut chutney",
+          "price": 159
+        },
+        {
+          "id": "1",
+          "name": "Idli Sambar",
+          "description": "Three steamed rice cakes with sambar",
+          "price": 109
+        },
+        {
+          "id": "2",
+          "name": "Filter Coffee",
+          "description": "Classic South Indian coffee with milk",
+          "price": 69
+        }
+      ]
+    },
+    {
+      "id": "greens",
+      "name": "Bowl Theory",
+      "image": "bowls",
+      "cuisine": "Bowls",
+      "tags": "Salads \u00b7 Bowls \u00b7 Pure veg",
+      "rating": 4.4,
+      "time": 27,
+      "price": 320,
+      "fee": 35,
+      "veg": true,
+      "areas": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "menu": [
+        {
+          "id": "0",
+          "name": "Roasted Chickpea Bowl",
+          "description": "Quinoa, spiced chickpeas, greens and tahini",
+          "price": 279
+        },
+        {
+          "id": "1",
+          "name": "Garden Crunch Salad",
+          "description": "Seasonal greens, toasted seeds and lemon dressing",
+          "price": 229
+        },
+        {
+          "id": "2",
+          "name": "Mango Lassi",
+          "description": "Chilled mango and cultured yoghurt",
+          "price": 109
+        }
+      ]
+    },
+    {
+      "id": "scoop",
+      "name": "Little Scoop",
+      "image": "dessert",
+      "cuisine": "Desserts",
+      "tags": "Ice cream \u00b7 Desserts",
+      "rating": 4.6,
+      "time": 20,
+      "price": 280,
+      "fee": 29,
+      "veg": true,
+      "areas": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "menu": [
+        {
+          "id": "0",
+          "name": "Belgian Chocolate Ice Cream",
+          "description": "Dark chocolate ice cream, 125 ml",
+          "price": 149
+        },
+        {
+          "id": "1",
+          "name": "Vanilla Waffle Sundae",
+          "description": "Vanilla ice cream, warm waffle and caramel",
+          "price": 219
+        },
+        {
+          "id": "2",
+          "name": "Strawberry Cheesecake Scoop",
+          "description": "Strawberry swirl and crunchy biscuit, 125 ml",
+          "price": 169
+        }
+      ]
+    }
+  ]
+}
