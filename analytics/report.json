@@ -1,0 +1,640 @@
+{
+  "summary": {
+    "input_rows": 1478,
+    "rejected": 8,
+    "duplicate_retries": 150,
+    "orders": 1200
+  },
+  "daily": [
+    {
+      "day": "2026-11-01",
+      "city": "Gurugram",
+      "orders": 10,
+      "refunds": 10,
+      "net_paise": 0
+    },
+    {
+      "day": "2026-11-01",
+      "city": "Hyderabad",
+      "orders": 15,
+      "refunds": 15,
+      "net_paise": 0
+    },
+    {
+      "day": "2026-11-01",
+      "city": "Pune",
+      "orders": 15,
+      "refunds": 15,
+      "net_paise": 0
+    },
+    {
+      "day": "2026-11-02",
+      "city": "Gurugram",
+      "orders": 14,
+      "refunds": 0,
+      "net_paise": 766269
+    },
+    {
+      "day": "2026-11-02",
+      "city": "Hyderabad",
+      "orders": 15,
+      "refunds": 0,
+      "net_paise": 724166
+    },
+    {
+      "day": "2026-11-02",
+      "city": "Pune",
+      "orders": 11,
+      "refunds": 0,
+      "net_paise": 553146
+    },
+    {
+      "day": "2026-11-03",
+      "city": "Gurugram",
+      "orders": 13,
+      "refunds": 0,
+      "net_paise": 725985
+    },
+    {
+      "day": "2026-11-03",
+      "city": "Hyderabad",
+      "orders": 12,
+      "refunds": 0,
+      "net_paise": 678767
+    },
+    {
+      "day": "2026-11-03",
+      "city": "Pune",
+      "orders": 15,
+      "refunds": 0,
+      "net_paise": 585792
+    },
+    {
+      "day": "2026-11-04",
+      "city": "Gurugram",
+      "orders": 15,
+      "refunds": 0,
+      "net_paise": 859019
+    },
+    {
+      "day": "2026-11-04",
+      "city": "Hyderabad",
+      "orders": 12,
+      "refunds": 0,
+      "net_paise": 589445
+    },
+    {
+      "day": "2026-11-04",
+      "city": "Pune",
+      "orders": 13,
+      "refunds": 0,
+      "net_paise": 567886
+    },
+    {
+      "day": "2026-11-05",
+      "city": "Gurugram",
+      "orders": 19,
+      "refunds": 0,
+      "net_paise": 1009038
+    },
+    {
+      "day": "2026-11-05",
+      "city": "Hyderabad",
+      "orders": 13,
+      "refunds": 0,
+      "net_paise": 650837
+    },
+    {
+      "day": "2026-11-05",
+      "city": "Pune",
+      "orders": 8,
+      "refunds": 0,
+      "net_paise": 339956
+    },
+    {
+      "day": "2026-11-06",
+      "city": "Gurugram",
+      "orders": 8,
+      "refunds": 0,
+      "net_paise": 518611
+    },
+    {
+      "day": "2026-11-06",
+      "city": "Hyderabad",
+      "orders": 17,
+      "refunds": 0,
+      "net_paise": 704471
+    },
+    {
+      "day": "2026-11-06",
+      "city": "Pune",
+      "orders": 15,
+      "refunds": 0,
+      "net_paise": 891833
+    },
+    {
+      "day": "2026-11-07",
+      "city": "Gurugram",
+      "orders": 11,
+      "refunds": 0,
+      "net_paise": 609998
+    },
+    {
+      "day": "2026-11-07",
+      "city": "Hyderabad",
+      "orders": 13,
+      "refunds": 0,
+      "net_paise": 733174
+    },
+    {
+      "day": "2026-11-07",
+      "city": "Pune",
+      "orders": 16,
+      "refunds": 0,
+      "net_paise": 798181
+    },
+    {
+      "day": "2026-11-08",
+      "city": "Gurugram",
+      "orders": 20,
+      "refunds": 0,
+      "net_paise": 1006866
+    },
+    {
+      "day": "2026-11-08",
+      "city": "Hyderabad",
+      "orders": 7,
+      "refunds": 0,
+      "net_paise": 314514
+    },
+    {
+      "day": "2026-11-08",
+      "city": "Pune",
+      "orders": 13,
+      "refunds": 0,
+      "net_paise": 660427
+    },
+    {
+      "day": "2026-11-09",
+      "city": "Gurugram",
+      "orders": 10,
+      "refunds": 0,
+      "net_paise": 485057
+    },
+    {
+      "day": "2026-11-09",
+      "city": "Hyderabad",
+      "orders": 15,
+      "refunds": 0,
+      "net_paise": 762689
+    },
+    {
+      "day": "2026-11-09",
+      "city": "Pune",
+      "orders": 15,
+      "refunds": 0,
+      "net_paise": 675084
+    },
+    {
+      "day": "2026-11-10",
+      "city": "Gurugram",
+      "orders": 12,
+      "refunds": 0,
+      "net_paise": 533802
+    },
+    {
+      "day": "2026-11-10",
+      "city": "Hyderabad",
+      "orders": 11,
+      "refunds": 0,
+      "net_paise": 559945
+    },
+    {
+      "day": "2026-11-10",
+      "city": "Pune",
+      "orders": 17,
+      "refunds": 0,
+      "net_paise": 818203
+    },
+    {
+      "day": "2026-11-11",
+      "city": "Gurugram",
+      "orders": 10,
+      "refunds": 10,
+      "net_paise": 0
+    },
+    {
+      "day": "2026-11-11",
+      "city": "Hyderabad",
+      "orders": 11,
+      "refunds": 11,
+      "net_paise": 0
+    },
+    {
+      "day": "2026-11-11",
+      "city": "Pune",
+      "orders": 19,
+      "refunds": 19,
+      "net_paise": 0
+    },
+    {
+      "day": "2026-11-12",
+      "city": "Gurugram",
+      "orders": 11,
+      "refunds": 0,
+      "net_paise": 611723
+    },
+    {
+      "day": "2026-11-12",
+      "city": "Hyderabad",
+      "orders": 15,
+      "refunds": 0,
+      "net_paise": 788456
+    },
+    {
+      "day": "2026-11-12",
+      "city": "Pune",
+      "orders": 14,
+      "refunds": 0,
+      "net_paise": 581175
+    },
+    {
+      "day": "2026-11-13",
+      "city": "Gurugram",
+      "orders": 15,
+      "refunds": 0,
+      "net_paise": 656514
+    },
+    {
+      "day": "2026-11-13",
+      "city": "Hyderabad",
+      "orders": 14,
+      "refunds": 0,
+      "net_paise": 761502
+    },
+    {
+      "day": "2026-11-13",
+      "city": "Pune",
+      "orders": 11,
+      "refunds": 0,
+      "net_paise": 690642
+    },
+    {
+      "day": "2026-11-14",
+      "city": "Gurugram",
+      "orders": 9,
+      "refunds": 0,
+      "net_paise": 553929
+    },
+    {
+      "day": "2026-11-14",
+      "city": "Hyderabad",
+      "orders": 15,
+      "refunds": 0,
+      "net_paise": 736712
+    },
+    {
+      "day": "2026-11-14",
+      "city": "Pune",
+      "orders": 16,
+      "refunds": 0,
+      "net_paise": 595129
+    },
+    {
+      "day": "2026-11-15",
+      "city": "Gurugram",
+      "orders": 16,
+      "refunds": 0,
+      "net_paise": 890420
+    },
+    {
+      "day": "2026-11-15",
+      "city": "Hyderabad",
+      "orders": 9,
+      "refunds": 0,
+      "net_paise": 358528
+    },
+    {
+      "day": "2026-11-15",
+      "city": "Pune",
+      "orders": 15,
+      "refunds": 0,
+      "net_paise": 671988
+    },
+    {
+      "day": "2026-11-16",
+      "city": "Gurugram",
+      "orders": 14,
+      "refunds": 0,
+      "net_paise": 709977
+    },
+    {
+      "day": "2026-11-16",
+      "city": "Hyderabad",
+      "orders": 11,
+      "refunds": 0,
+      "net_paise": 601874
+    },
+    {
+      "day": "2026-11-16",
+      "city": "Pune",
+      "orders": 15,
+      "refunds": 0,
+      "net_paise": 740518
+    },
+    {
+      "day": "2026-11-17",
+      "city": "Gurugram",
+      "orders": 16,
+      "refunds": 0,
+      "net_paise": 817010
+    },
+    {
+      "day": "2026-11-17",
+      "city": "Hyderabad",
+      "orders": 11,
+      "refunds": 0,
+      "net_paise": 639287
+    },
+    {
+      "day": "2026-11-17",
+      "city": "Pune",
+      "orders": 13,
+      "refunds": 0,
+      "net_paise": 728760
+    },
+    {
+      "day": "2026-11-18",
+      "city": "Gurugram",
+      "orders": 17,
+      "refunds": 0,
+      "net_paise": 922771
+    },
+    {
+      "day": "2026-11-18",
+      "city": "Hyderabad",
+      "orders": 11,
+      "refunds": 0,
+      "net_paise": 616958
+    },
+    {
+      "day": "2026-11-18",
+      "city": "Pune",
+      "orders": 12,
+      "refunds": 0,
+      "net_paise": 559272
+    },
+    {
+      "day": "2026-11-19",
+      "city": "Gurugram",
+      "orders": 8,
+      "refunds": 0,
+      "net_paise": 432993
+    },
+    {
+      "day": "2026-11-19",
+      "city": "Hyderabad",
+      "orders": 16,
+      "refunds": 0,
+      "net_paise": 804374
+    },
+    {
+      "day": "2026-11-19",
+      "city": "Pune",
+      "orders": 16,
+      "refunds": 0,
+      "net_paise": 873380
+    },
+    {
+      "day": "2026-11-20",
+      "city": "Gurugram",
+      "orders": 16,
+      "refunds": 0,
+      "net_paise": 806711
+    },
+    {
+      "day": "2026-11-20",
+      "city": "Hyderabad",
+      "orders": 13,
+      "refunds": 0,
+      "net_paise": 646913
+    },
+    {
+      "day": "2026-11-20",
+      "city": "Pune",
+      "orders": 11,
+      "refunds": 0,
+      "net_paise": 617337
+    },
+    {
+      "day": "2026-11-21",
+      "city": "Gurugram",
+      "orders": 12,
+      "refunds": 12,
+      "net_paise": 0
+    },
+    {
+      "day": "2026-11-21",
+      "city": "Hyderabad",
+      "orders": 14,
+      "refunds": 14,
+      "net_paise": 0
+    },
+    {
+      "day": "2026-11-21",
+      "city": "Pune",
+      "orders": 14,
+      "refunds": 14,
+      "net_paise": 0
+    },
+    {
+      "day": "2026-11-22",
+      "city": "Gurugram",
+      "orders": 12,
+      "refunds": 0,
+      "net_paise": 626178
+    },
+    {
+      "day": "2026-11-22",
+      "city": "Hyderabad",
+      "orders": 15,
+      "refunds": 0,
+      "net_paise": 715869
+    },
+    {
+      "day": "2026-11-22",
+      "city": "Pune",
+      "orders": 13,
+      "refunds": 0,
+      "net_paise": 622380
+    },
+    {
+      "day": "2026-11-23",
+      "city": "Gurugram",
+      "orders": 14,
+      "refunds": 0,
+      "net_paise": 743142
+    },
+    {
+      "day": "2026-11-23",
+      "city": "Hyderabad",
+      "orders": 7,
+      "refunds": 0,
+      "net_paise": 268320
+    },
+    {
+      "day": "2026-11-23",
+      "city": "Pune",
+      "orders": 19,
+      "refunds": 0,
+      "net_paise": 1038368
+    },
+    {
+      "day": "2026-11-24",
+      "city": "Gurugram",
+      "orders": 14,
+      "refunds": 0,
+      "net_paise": 809810
+    },
+    {
+      "day": "2026-11-24",
+      "city": "Hyderabad",
+      "orders": 14,
+      "refunds": 0,
+      "net_paise": 476932
+    },
+    {
+      "day": "2026-11-24",
+      "city": "Pune",
+      "orders": 12,
+      "refunds": 0,
+      "net_paise": 594925
+    },
+    {
+      "day": "2026-11-25",
+      "city": "Gurugram",
+      "orders": 19,
+      "refunds": 0,
+      "net_paise": 909293
+    },
+    {
+      "day": "2026-11-25",
+      "city": "Hyderabad",
+      "orders": 7,
+      "refunds": 0,
+      "net_paise": 367401
+    },
+    {
+      "day": "2026-11-25",
+      "city": "Pune",
+      "orders": 14,
+      "refunds": 0,
+      "net_paise": 704066
+    },
+    {
+      "day": "2026-11-26",
+      "city": "Gurugram",
+      "orders": 14,
+      "refunds": 0,
+      "net_paise": 692908
+    },
+    {
+      "day": "2026-11-26",
+      "city": "Hyderabad",
+      "orders": 11,
+      "refunds": 0,
+      "net_paise": 609384
+    },
+    {
+      "day": "2026-11-26",
+      "city": "Pune",
+      "orders": 15,
+      "refunds": 0,
+      "net_paise": 697669
+    },
+    {
+      "day": "2026-11-27",
+      "city": "Gurugram",
+      "orders": 7,
+      "refunds": 0,
+      "net_paise": 366397
+    },
+    {
+      "day": "2026-11-27",
+      "city": "Hyderabad",
+      "orders": 13,
+      "refunds": 0,
+      "net_paise": 663440
+    },
+    {
+      "day": "2026-11-27",
+      "city": "Pune",
+      "orders": 20,
+      "refunds": 0,
+      "net_paise": 964045
+    },
+    {
+      "day": "2026-11-28",
+      "city": "Gurugram",
+      "orders": 13,
+      "refunds": 0,
+      "net_paise": 546832
+    },
+    {
+      "day": "2026-11-28",
+      "city": "Hyderabad",
+      "orders": 14,
+      "refunds": 0,
+      "net_paise": 799244
+    },
+    {
+      "day": "2026-11-28",
+      "city": "Pune",
+      "orders": 13,
+      "refunds": 0,
+      "net_paise": 799282
+    },
+    {
+      "day": "2026-11-29",
+      "city": "Gurugram",
+      "orders": 11,
+      "refunds": 0,
+      "net_paise": 608863
+    },
+    {
+      "day": "2026-11-29",
+      "city": "Hyderabad",
+      "orders": 15,
+      "refunds": 0,
+      "net_paise": 644214
+    },
+    {
+      "day": "2026-11-29",
+      "city": "Pune",
+      "orders": 14,
+      "refunds": 0,
+      "net_paise": 732896
+    },
+    {
+      "day": "2026-11-30",
+      "city": "Gurugram",
+      "orders": 12,
+      "refunds": 0,
+      "net_paise": 674395
+    },
+    {
+      "day": "2026-11-30",
+      "city": "Hyderabad",
+      "orders": 14,
+      "refunds": 0,
+      "net_paise": 719738
+    },
+    {
+      "day": "2026-11-30",
+      "city": "Pune",
+      "orders": 14,
+      "refunds": 0,
+      "net_paise": 525974
+    }
+  ]
+}
